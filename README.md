@@ -14,7 +14,7 @@ Mi portafolio personal como desarrollador web Jr.
 Portafolio/
 ├── index.html   ← Todo el contenido (una sola página con secciones)
 ├── style.css    ← Estilos propios, ordenados por sección (NAV, MAIN, conocimientos, proyectos, contacto)
-├── script.js   ← Tarjetas que se expanden y animaciones al bajar
+├── script.js   ← Portada animada, tarjetas con galería y animaciones al bajar
 └── imgs/        ← Logos de tecnologías, foto, capturas de proyectos y el CV en PDF
 ```
 
@@ -33,7 +33,7 @@ Secciones de `index.html` (cada una tiene un `id` para que el menú pueda saltar
 
 ## Cómo agregar un proyecto nuevo
 
-1. Sacar una captura del proyecto y guardarla en `imgs/` (mejor en `.jpg` o `.webp`, que pesan menos que `.png`).
+1. Sacar dos o tres capturas en formato 16:10 y guardarlas en `imgs/` como `nombre-1.jpg`, `nombre-2.jpg`, etc. Cada una es un `<li>` de `.galeria`, con su texto.
 2. En `index.html`, copiar el `<article class="card">` completo y pegarlo en el grupo que corresponda: **Proyectos propios** o **Proyectos desarrollados con IA**. En los de IA, explicar bien la parte técnica en "Cómo funciona". Cambiar además el `id` de la tarjeta y su `aria-controls`.
 3. Cambiar: la imagen, los íconos de tecnologías, el título, la descripción y los links de **Código** y **Demo**.
 
@@ -62,8 +62,8 @@ GitHub Pages solo sirve archivos estáticos: no puede procesar un formulario. Po
 - CV actualizado y link de LinkedIn corregido.
 - **Stack** (HTML, CSS, JavaScript, Bootstrap, PHP, MySQL, Git) y **Aprendiendo** (Node.js).
 - "Sobre mí", Educación, Stack y Experiencia pasaron de texto plano a **paneles** (`.panel`) con íconos de Bootstrap Icons. Los datos clave están en "chips" y la educación en una línea de tiempo hecha con `border-left` + `::before`.
-- Proyectos: divididos en **Proyectos propios** (las [landing pages para comercios](https://github.com/JoacoooWeimann/landing-pages)) y **Proyectos desarrollados con IA** (Wagenda, y el bot y la web de BROSSS).
-- Cada proyecto se expande al presionarlo. La animación usa **View Transitions**; si el navegador no la soporta, abre sin animar.
+- Proyectos: divididos en **Proyectos propios** (las [landing pages para comercios](https://github.com/JoacoooWeimann/landing-pages)) y **Proyectos desarrollados con IA** (Wagenda y BROSSS, que junta el bot y la página web).
+- Cada proyecto se expande al presionarlo y muestra una galería de capturas. La animación usa **View Transitions**; si el navegador no la soporta, abre sin animar.
 - Etiquetas `og:` para que el link se vea con título e imagen al compartirlo en WhatsApp o LinkedIn.
 
 **Correcciones**

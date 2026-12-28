@@ -24,13 +24,13 @@
 
   <body>
 
-    <header class="container-fluid" id="inicio">
-      <nav class="navbar navbar-expand-lg text-uppercase">
+    <header class="container-fluid barra" id="inicio">
+      <nav class="navbar navbar-expand-lg" data-bs-theme="dark">
         <div class="container-fluid">
           <a class="navbar-brand" href="#inicio">
             <img src="imgs/logopa.png" id="logo" alt="Logo de Joaquín Weimann">
           </a>
-          <button class="navbar-toggler bg-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Abrir menú">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Abrir menú">
             <span class="navbar-toggler-icon"></span>
           </button>
           <div class="collapse navbar-collapse justify-content-end" id="navbarNavAltMarkup">
@@ -46,20 +46,27 @@
       </nav>
     </header>
 
-    <main>
+    <main class="portada">
+      <!-- Red de puntos animada: la dibuja script.js -->
+      <canvas id="red" aria-hidden="true"></canvas>
       <div class="container">
-        <div class="row row2">
-          <div class="col-lg-6 col-12" id="tit">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-7 portada-texto">
             <p class="saludo">Hola, soy Joaquín</p>
-            <h1 class="titulo">Desarrollador<br><span>Web Jr.</span></h1>
-            <div class="text-center mt-3">
-              <a class="btn-cv" href="imgs/WeimannJoaquin.pdf" download="CV-WeimannJoaquin">
-                <span><i class="bi bi-download"></i> Descargar CV</span>
-              </a>
+            <h1 class="titulo">Desarrollador <span>Web Jr.</span></h1>
+            <div class="portada-botones">
+              <a class="btn-principal" href="#proyectos"><i class="bi bi-grid"></i> Ver proyectos</a>
+              <a class="btn-borde" href="imgs/WeimannJoaquin.pdf" download="CV-WeimannJoaquin"><i class="bi bi-download"></i> Descargar CV</a>
             </div>
           </div>
-          <div class="col-lg-6 col-12 text-center">
-            <img src="imgs/fotoperfil.png" class="img-fluid" alt="Foto de Joaquín Weimann">
+          <div class="col-lg-5">
+            <!-- Para cambiar la foto: reemplazar imgs/fotoperfil.png -->
+            <div class="retrato">
+              <div class="retrato-foto"><img src="imgs/fotoperfil.png" alt="Foto de Joaquín Weimann"></div>
+              <span class="etiqueta e1"><i class="bi bi-code-slash"></i> Desarrollo web</span>
+              <span class="etiqueta e2"><i class="bi bi-hdd-network"></i> Redes y soporte</span>
+              <span class="etiqueta e3"><i class="bi bi-mortarboard"></i> Sistemas · UTN</span>
+            </div>
           </div>
         </div>
       </div>
@@ -192,23 +199,34 @@
       <!-- Grupo 1: proyectos propios -->
       <div class="container grupo" id="proyectos-propios">
         <h3><i class="bi bi-code-slash"></i> Proyectos propios</h3>
-        <p class="grupo-intro">Cuatro sitios de muestra para comercios. Tocá uno para ver cómo está hecho.</p>
+        <p class="grupo-intro">Cuatro sitios de muestra para comercios. Abrí uno para ver capturas y cómo está hecho.</p>
         <div class="containercard">
 
           <article class="card" id="barberia">
-            <div class="card-background">
-              <img src="imgs/barberia.jpg" alt="Portada de la landing La Tribu, barbería" loading="lazy">
+            <ul class="galeria">
+              <li>
+                <img src="imgs/barberia-1.jpg" alt="La Tribu: portada" loading="lazy">
+                <p>Portada</p>
+              </li>
+              <li>
+                <img src="imgs/barberia-2.jpg" alt="La Tribu: servicios con precios" loading="lazy">
+                <p>Servicios con precios</p>
+              </li>
+              <li>
+                <img src="imgs/barberia-3.jpg" alt="La Tribu: reserva de turno" loading="lazy">
+                <p>Reserva de turno</p>
+              </li>
+            </ul>
+            <div class="content">
+              <h4><button class="card-toggle" type="button" aria-expanded="false" aria-controls="barberia-detalle">La Tribu · Barbería</button></h4>
+              <p>Landing con lista de servicios y reserva de turnos por WhatsApp.</p>
               <div class="card-tec">
                 <img src="imgs/HTML.svg" alt="HTML" title="HTML">
                 <img src="imgs/CSS.svg" alt="CSS" title="CSS">
                 <img src="imgs/JavaScript.svg" alt="JavaScript" title="JavaScript">
                 <img src="imgs/Bootstrap.svg" alt="Bootstrap" title="Bootstrap">
               </div>
-            </div>
-            <div class="content">
-              <h4><button class="card-toggle" type="button" aria-expanded="false" aria-controls="barberia-detalle">La Tribu · Barbería</button></h4>
-              <p>Landing con lista de servicios y reserva de turnos por WhatsApp.</p>
-              <span class="card-mas" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i> <span>Ver más</span></span>
+              <span class="card-mas" aria-hidden="true"><i class="bi bi-plus-lg"></i> <span>Ver más</span></span>
               <div class="detalle" id="barberia-detalle">
                 <h5>Qué hace</h5>
                 <ul>
@@ -231,18 +249,29 @@
           </article>
 
           <article class="card" id="tienda-ropa">
-            <div class="card-background">
-              <img src="imgs/tienda-ropa.jpg" alt="Portada de la landing Nómada, tienda de ropa" loading="lazy">
+            <ul class="galeria">
+              <li>
+                <img src="imgs/tienda-ropa-1.jpg" alt="Nómada: portada" loading="lazy">
+                <p>Portada</p>
+              </li>
+              <li>
+                <img src="imgs/tienda-ropa-2.jpg" alt="Nómada: catálogo con filtros y talles" loading="lazy">
+                <p>Catálogo con filtros y talles</p>
+              </li>
+              <li>
+                <img src="imgs/tienda-ropa-3.jpg" alt="Nómada: carrito con el pedido" loading="lazy">
+                <p>Carrito con el pedido</p>
+              </li>
+            </ul>
+            <div class="content">
+              <h4><button class="card-toggle" type="button" aria-expanded="false" aria-controls="tienda-ropa-detalle">Nómada · Tienda de ropa</button></h4>
+              <p>Catálogo con carrito de compras y pedido final por WhatsApp.</p>
               <div class="card-tec">
                 <img src="imgs/HTML.svg" alt="HTML" title="HTML">
                 <img src="imgs/CSS.svg" alt="CSS" title="CSS">
                 <img src="imgs/JavaScript.svg" alt="JavaScript" title="JavaScript">
               </div>
-            </div>
-            <div class="content">
-              <h4><button class="card-toggle" type="button" aria-expanded="false" aria-controls="tienda-ropa-detalle">Nómada · Tienda de ropa</button></h4>
-              <p>Catálogo con carrito de compras y pedido final por WhatsApp.</p>
-              <span class="card-mas" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i> <span>Ver más</span></span>
+              <span class="card-mas" aria-hidden="true"><i class="bi bi-plus-lg"></i> <span>Ver más</span></span>
               <div class="detalle" id="tienda-ropa-detalle">
                 <h5>Qué hace</h5>
                 <ul>
@@ -265,18 +294,29 @@
           </article>
 
           <article class="card" id="cafeteria">
-            <div class="card-background">
-              <img src="imgs/cafeteria.jpg" alt="Portada de la landing Café Aroma, cafetería" loading="lazy">
+            <ul class="galeria">
+              <li>
+                <img src="imgs/cafeteria-1.jpg" alt="Café Aroma: portada con cartel de abierto o cerrado" loading="lazy">
+                <p>Portada con cartel de abierto o cerrado</p>
+              </li>
+              <li>
+                <img src="imgs/cafeteria-2.jpg" alt="Café Aroma: menú por pestañas" loading="lazy">
+                <p>Menú por pestañas</p>
+              </li>
+              <li>
+                <img src="imgs/cafeteria-3.jpg" alt="Café Aroma: reserva de mesa" loading="lazy">
+                <p>Reserva de mesa</p>
+              </li>
+            </ul>
+            <div class="content">
+              <h4><button class="card-toggle" type="button" aria-expanded="false" aria-controls="cafeteria-detalle">Café Aroma · Cafetería</button></h4>
+              <p>Landing con menú por pestañas, reservas y cartel de abierto o cerrado.</p>
               <div class="card-tec">
                 <img src="imgs/HTML.svg" alt="HTML" title="HTML">
                 <img src="imgs/CSS.svg" alt="CSS" title="CSS">
                 <img src="imgs/JavaScript.svg" alt="JavaScript" title="JavaScript">
               </div>
-            </div>
-            <div class="content">
-              <h4><button class="card-toggle" type="button" aria-expanded="false" aria-controls="cafeteria-detalle">Café Aroma · Cafetería</button></h4>
-              <p>Landing con menú por pestañas, reservas y cartel de abierto o cerrado.</p>
-              <span class="card-mas" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i> <span>Ver más</span></span>
+              <span class="card-mas" aria-hidden="true"><i class="bi bi-plus-lg"></i> <span>Ver más</span></span>
               <div class="detalle" id="cafeteria-detalle">
                 <h5>Qué hace</h5>
                 <ul>
@@ -299,18 +339,29 @@
           </article>
 
           <article class="card" id="gimnasio">
-            <div class="card-background">
-              <img src="imgs/gimnasio.jpg" alt="Portada de la landing Forja, gimnasio" loading="lazy">
+            <ul class="galeria">
+              <li>
+                <img src="imgs/gimnasio-1.jpg" alt="Forja: portada" loading="lazy">
+                <p>Portada</p>
+              </li>
+              <li>
+                <img src="imgs/gimnasio-2.jpg" alt="Forja: planes mensuales y anuales" loading="lazy">
+                <p>Planes mensuales y anuales</p>
+              </li>
+              <li>
+                <img src="imgs/gimnasio-3.jpg" alt="Forja: calculadora de IMC" loading="lazy">
+                <p>Calculadora de IMC</p>
+              </li>
+            </ul>
+            <div class="content">
+              <h4><button class="card-toggle" type="button" aria-expanded="false" aria-controls="gimnasio-detalle">Forja · Gimnasio</button></h4>
+              <p>Landing con planes, calculadora de IMC y clase de prueba.</p>
               <div class="card-tec">
                 <img src="imgs/HTML.svg" alt="HTML" title="HTML">
                 <img src="imgs/CSS.svg" alt="CSS" title="CSS">
                 <img src="imgs/JavaScript.svg" alt="JavaScript" title="JavaScript">
               </div>
-            </div>
-            <div class="content">
-              <h4><button class="card-toggle" type="button" aria-expanded="false" aria-controls="gimnasio-detalle">Forja · Gimnasio</button></h4>
-              <p>Landing con planes, calculadora de IMC y clase de prueba.</p>
-              <span class="card-mas" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i> <span>Ver más</span></span>
+              <span class="card-mas" aria-hidden="true"><i class="bi bi-plus-lg"></i> <span>Ver más</span></span>
               <div class="detalle" id="gimnasio-detalle">
                 <h5>Qué hace</h5>
                 <ul>
@@ -338,23 +389,34 @@
       <!-- Grupo 2: hechos con asistentes de IA. "Cómo funciona" explica la parte técnica -->
       <div class="container grupo" id="proyectos-ia">
         <h3><i class="bi bi-stars"></i> Proyectos desarrollados con IA</h3>
-        <p class="grupo-intro">Hechos con asistentes de IA como herramienta de desarrollo. Tocá uno para ver cómo funciona por dentro.</p>
+        <p class="grupo-intro">Hechos con asistentes de IA como herramienta de desarrollo. Abrí uno para ver capturas y cómo funciona por dentro.</p>
         <div class="containercard">
 
           <article class="card" id="wagenda">
-            <div class="card-background">
-              <img src="imgs/wagenda.jpg" alt="Calendario mensual de Wagenda con tareas" loading="lazy">
+            <ul class="galeria">
+              <li>
+                <img src="imgs/wagenda-1.jpg" alt="Wagenda: calendario mensual" loading="lazy">
+                <p>Calendario mensual</p>
+              </li>
+              <li>
+                <img src="imgs/wagenda-2.jpg" alt="Wagenda: objetivos con plan por semanas" loading="lazy">
+                <p>Objetivos con plan por semanas</p>
+              </li>
+              <li>
+                <img src="imgs/wagenda-3.jpg" alt="Wagenda: seguimientos con su evolución" loading="lazy">
+                <p>Seguimientos con su evolución</p>
+              </li>
+            </ul>
+            <div class="content">
+              <h4><button class="card-toggle" type="button" aria-expanded="false" aria-controls="wagenda-detalle">Wagenda</button></h4>
+              <p>Agenda personal con calendario, objetivos, seguimientos y grupos.</p>
               <div class="card-tec">
                 <img src="imgs/NodeJS.svg" alt="Node.js" title="Node.js">
                 <img src="imgs/HTML.svg" alt="HTML" title="HTML">
                 <img src="imgs/CSS.svg" alt="CSS" title="CSS">
                 <img src="imgs/JavaScript.svg" alt="JavaScript" title="JavaScript">
               </div>
-            </div>
-            <div class="content">
-              <h4><button class="card-toggle" type="button" aria-expanded="false" aria-controls="wagenda-detalle">Wagenda</button></h4>
-              <p>Agenda personal con calendario, objetivos, seguimientos y grupos.</p>
-              <span class="card-mas" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i> <span>Ver más</span></span>
+              <span class="card-mas" aria-hidden="true"><i class="bi bi-plus-lg"></i> <span>Ver más</span></span>
               <div class="detalle" id="wagenda-detalle">
                 <h5>Qué hace</h5>
                 <ul>
@@ -373,64 +435,53 @@
             </div>
           </article>
 
-          <article class="card" id="brosss-bot">
-            <div class="card-background">
-              <img src="imgs/brosss-bot.jpg" alt="Ranking de CS2 que genera el bot, con datos de ejemplo" loading="lazy">
+          <article class="card" id="brosss">
+            <ul class="galeria">
+              <li>
+                <img src="imgs/brosss-1.jpg" alt="BROSSS: página web del servidor" loading="lazy">
+                <p>Página web del servidor</p>
+              </li>
+              <li>
+                <img src="imgs/brosss-2.jpg" alt="BROSSS: ranking que dibuja el bot (datos de ejemplo)" loading="lazy">
+                <p>Ranking que dibuja el bot (datos de ejemplo)</p>
+              </li>
+              <li>
+                <img src="imgs/brosss-3.jpg" alt="BROSSS: resumen de una partida (datos de ejemplo)" loading="lazy">
+                <p>Resumen de una partida (datos de ejemplo)</p>
+              </li>
+              <li>
+                <img src="imgs/brosss-4.jpg" alt="BROSSS: reglas en la página web" loading="lazy">
+                <p>Reglas en la página web</p>
+              </li>
+            </ul>
+            <div class="content">
+              <h4><button class="card-toggle" type="button" aria-expanded="false" aria-controls="brosss-detalle">BROSSS · Bot y página web</button></h4>
+              <p>Bot y sitio web de mi comunidad de Discord, conectados entre sí.</p>
               <div class="card-tec">
                 <img src="imgs/NodeJS.svg" alt="Node.js" title="Node.js">
-                <img src="imgs/JavaScript.svg" alt="JavaScript" title="JavaScript">
-              </div>
-            </div>
-            <div class="content">
-              <h4><button class="card-toggle" type="button" aria-expanded="false" aria-controls="brosss-bot-detalle">Bot de Discord BROSSS</button></h4>
-              <p>Bot de mi comunidad: ranking de CS2, historial de partidas y avisos.</p>
-              <span class="card-mas" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i> <span>Ver más</span></span>
-              <div class="detalle" id="brosss-bot-detalle">
-                <h5>Qué hace</h5>
-                <ul>
-                  <li>Dibuja el ranking de jugadores como imagen.</li>
-                  <li>Publica las partidas y consejos semanales.</li>
-                  <li>Avisa cuando un streamer está en vivo.</li>
-                </ul>
-                <h5>Cómo funciona</h5>
-                <p>Corre con GitHub Actions, sin servidor propio. Consulta APIs externas como la de Leetify y responde los comandos con un Cloudflare Worker.</p>
-                <div class="card-links">
-                  <a href="https://github.com/JoacoooWeimann/brosss-bot" target="_blank" rel="noopener">
-                    <i class="bi bi-github"></i> Código
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="card" id="brosss-web">
-            <div class="card-background">
-              <img src="imgs/brosss-web.jpg" alt="Portada de la página del servidor BROSSS" loading="lazy">
-              <div class="card-tec">
                 <img src="imgs/HTML.svg" alt="HTML" title="HTML">
                 <img src="imgs/CSS.svg" alt="CSS" title="CSS">
                 <img src="imgs/JavaScript.svg" alt="JavaScript" title="JavaScript">
               </div>
-            </div>
-            <div class="content">
-              <h4><button class="card-toggle" type="button" aria-expanded="false" aria-controls="brosss-web-detalle">Página web BROSSS</button></h4>
-              <p>Sitio del servidor de Discord, con estadísticas en vivo.</p>
-              <span class="card-mas" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i> <span>Ver más</span></span>
-              <div class="detalle" id="brosss-web-detalle">
+              <span class="card-mas" aria-hidden="true"><i class="bi bi-plus-lg"></i> <span>Ver más</span></span>
+              <div class="detalle" id="brosss-detalle">
                 <h5>Qué hace</h5>
                 <ul>
-                  <li>Muestra miembros y conectados en tiempo real.</li>
-                  <li>Detecta quién está transmitiendo en Kick.</li>
-                  <li>Suma los clips de TikTok que encuentra el bot.</li>
+                  <li>El bot dibuja el ranking de CS2 y el resumen de cada partida como imágenes.</li>
+                  <li>También manda consejos semanales y avisa cuando un streamer está en vivo.</li>
+                  <li>La página muestra estadísticas del servidor, streams, clips, reglas y staff.</li>
                 </ul>
                 <h5>Cómo funciona</h5>
-                <p>JavaScript sin frameworks que consulta la API pública de Discord, con caché en localStorage. Los tests corren antes de cada publicación.</p>
+                <p>El bot corre con Node.js en GitHub Actions, sin servidor propio, y responde los comandos con un Cloudflare Worker. Cuando encuentra un clip nuevo lo guarda en un archivo JSON, y la página lo lee al abrirse. La web usa JavaScript sin frameworks y la API pública de Discord.</p>
                 <div class="card-links">
+                  <a href="https://github.com/JoacoooWeimann/brosss-bot" target="_blank" rel="noopener">
+                    <i class="bi bi-github"></i> Código del bot
+                  </a>
                   <a href="https://github.com/JoacoooWeimann/brosss-discord" target="_blank" rel="noopener">
-                    <i class="bi bi-github"></i> Código
+                    <i class="bi bi-github"></i> Código de la web
                   </a>
                   <a href="https://brosssdiscord.netlify.app/" target="_blank" rel="noopener">
-                    <i class="bi bi-box-arrow-up-right"></i> Demo
+                    <i class="bi bi-box-arrow-up-right"></i> Ver la web
                   </a>
                 </div>
               </div>

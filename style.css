@@ -1,128 +1,226 @@
-
 *{
     padding: 0;
     margin: 0;
     box-sizing: border-box;
     font-family: 'Azeret Mono', monospace;
-
 }
+
+/* Colores: cambiarlos acá los cambia en toda la página */
+:root{
+    --fondo: #081521;
+    --celeste: #6ec6ff;
+    --verde: #4be3c1;
+    --texto: #eaf4fb;
+    --texto-suave: #a9c4d6;
+    --vidrio: rgba(150, 210, 255, 0.07);
+    --borde: rgba(150, 210, 255, 0.2);
+}
+
 html{
-    scroll-behavior:smooth;
-    }
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px; /* que la barra fija no tape los títulos */
+}
 
 .container{
-max-width:1100px ;
-margin:0 auto;
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
 body{
-    overflow-x: hidden;
-    background: linear-gradient(180deg,
-      #0f5e76 33%,  #12425d 67%, #122032 100%)no-repeat;
+    overflow-x: clip;
+    color: var(--texto);
+    background-color: var(--fondo);
+}
+
+/* Fondo: manchas de luz fijas detrás de todo */
+body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(50rem 36rem at 85% -5%, rgba(28, 132, 160, 0.55), transparent 70%),
+        radial-gradient(44rem 34rem at -5% 45%, rgba(40, 90, 190, 0.38), transparent 70%),
+        radial-gradient(46rem 32rem at 100% 100%, rgba(45, 170, 150, 0.28), transparent 70%);
 }
 
 /* //////////////////////NAV////////////////////// */
+.barra{
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: rgba(8, 21, 33, 0.7);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--borde);
+}
+
 #logo{
-    width: 90px;
+    width: 56px;
 }
 
-.nav-link{
-    color: white;
-    font-size: 1rem;
-    font-weight: 700;
-    cursor: pointer;
-    text-decoration:none;
-}
-
-.nav-link:hover {
-color: black;
-background-color: #fff;
-}
-.navbar-nav .nav-link {
-    text-align: right;
+.navbar-nav .nav-link{
     padding: 0.5rem 1rem;
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
-
-  .navbar-nav .nav-link:hover {
-
-    border-radius: 5px;
-  }
-
-/* //////////////////////MAIN////////////////////// */
-main{
-    text-align: center;
+    color: var(--texto);
+    font-size: 0.95rem;
+    text-align: right;
+    transition: background-color 0.3s, color 0.3s;
 }
+
+.navbar-nav .nav-link:hover{
+    color: var(--fondo);
+    background-color: var(--celeste);
+}
+
+/* //////////////////////Portada////////////////////// */
+.portada{
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: min(720px, calc(100vh - 80px));
+    padding: 60px 0;
+}
+
+/* El canvas ocupa toda la portada y se desvanece hacia abajo */
+#red{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    mask-image: linear-gradient(#000 60%, transparent);
+}
+
+.portada > .container{
+    position: relative;
+}
+
 .saludo{
-    font-size: 1.9rem;
-    color: #fff;
-    margin-bottom: 1rem;
+    font-size: 1.4rem;
+    color: var(--verde);
 }
 
 .titulo{
-    font-size: 3.4rem;
+    font-size: clamp(2.1rem, 5.6vw, 3.9rem);
     font-weight: 700;
-    color: #fff;
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
+    line-height: 1.1;
+    margin-bottom: 2rem;
 }
 
-/* Reemplaza al <p> con border-bottom que estaba dentro del <h1> */
 .titulo span{
-    display: inline-block;
-    border-bottom: 3px solid black;
+    display: block;
+    color: var(--celeste);
 }
 
-
-#tit{
-    margin-top: 5%;
+.portada-botones{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
 }
-.btn-cv{
-    text-align: center;
-    width: 200px;
 
-    border:2px black;
+.btn-principal,
+.btn-borde{
+    padding: 13px 22px;
+    border: 1px solid var(--celeste);
+    border-radius: 12px;
+    font-weight: 700;
     text-decoration: none;
-    background-image:linear-gradient(150deg, rgb(8, 5, 63), rgb(8, 5, 63), rgb(8, 5, 63)) ;
-    display:inline-flex;
-
-    padding:4px;
-    cursor:pointer;
-    color:white;
-   transition: .3s;
-    border-radius: 8px;
+    transition: background-color 0.25s, color 0.25s, transform 0.25s;
 }
 
-.btn-cv span
-{
+.btn-principal{
+    background-color: var(--celeste);
+    color: var(--fondo);
+}
+
+.btn-borde{
+    color: var(--texto);
+    background-color: var(--vidrio);
+}
+
+.btn-principal:hover,
+.btn-borde:hover{
+    transform: translateY(-3px);
+}
+
+.btn-borde:hover{
+    background-color: rgba(110, 198, 255, 0.2);
+}
+
+/* Retrato: la foto recortada en una forma que cambia despacio */
+.retrato{
+    position: relative;
+    width: min(100%, 370px);
+    aspect-ratio: 1;
+    margin: 0 auto;
+}
+
+.retrato::before,
+.retrato-foto{
+    border-radius: 58% 42% 46% 54% / 48% 56% 44% 52%;
+    animation: forma 14s ease-in-out infinite alternate;
+}
+
+.retrato::before{
+    content: "";
+    position: absolute;
+    inset: -14px;
+    border: 2px solid var(--verde);
+    opacity: 0.6;
+    rotate: 8deg;
+}
+
+.retrato-foto{
     width: 100%;
-    background-image:linear-gradient(150deg,#12425d 33%,  #12425d 67%, #12425d 100%) ;
-
-padding: 16px 21px;
-border-radius:6px;
-transition: .3s;
-}
-.btn-cv:hover span
-{
-background:none;
-}
-.btn-cv:active
-{
-    transform: scale(0.9);
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(160deg, rgba(110, 198, 255, 0.55), rgba(75, 227, 193, 0.18));
 }
 
-@media (max-width: 991px) {
-    #tit {
+.retrato-foto img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    scale: 1.32; /* deja afuera el aro negro que trae la foto actual */
+}
+
+@keyframes forma{
+    to{ border-radius: 44% 56% 58% 42% / 56% 44% 56% 44%; }
+}
+
+.etiqueta{
+    position: absolute;
+    padding: 8px 14px;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    background-color: rgba(8, 21, 33, 0.75);
+    backdrop-filter: blur(8px);
+    font-size: 13px;
+    white-space: nowrap;
+    animation: flotar 5s ease-in-out infinite alternate;
+}
+
+.etiqueta i{
+    color: var(--verde);
+    margin-right: 4px;
+}
+
+.e1{ top: 4%; left: -10%; }
+.e2{ top: 66%; right: -10%; animation-delay: -2s; }
+.e3{ bottom: -2%; left: -4%; animation-delay: -3.5s; }
+
+@keyframes flotar{
+    to{ translate: 0 -12px; }
+}
+
+@media(max-width:991px){
+    .portada{
         text-align: center;
+        padding: 40px 0 60px;
     }
-    #tit .btn-cv {
-        margin-top: 20px;
+    .portada-botones{
+        justify-content: center;
     }
-    .titulo{
-        font-size: 2.6rem;
-    }
-     .row2 {
-        flex-direction: column-reverse;
+    .retrato{
+        width: min(76%, 320px);
     }
 }
 
@@ -174,19 +272,18 @@ background:none;
 
 .about h2,
 .experiencia h2{
-    text-decoration: underline;
     color: #fff;
-    font-size: 50px;
+    font-size: clamp(2rem, 5vw, 2.8rem);
     margin-bottom: 20px;
 }
 
 /* Panel: caja semitransparente que se usa en Sobre mí, Educación, Stack y Experiencia */
 .panel{
     padding: 25px;
-    border: 2px solid rgba(255, 255, 255, 0.25);
-    border-radius: 14px;
-    background-color: rgba(0, 0, 0, 0.15);
-    color: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+    background-color: var(--vidrio);
+    color: var(--texto);
 }
 
 .panel h3{
@@ -196,7 +293,7 @@ background:none;
 
 .panel h3 i,
 .subgrupo i{
-    color: #6aa4f7;
+    color: var(--celeste);
     margin-right: 6px;
 }
 
@@ -219,7 +316,7 @@ background:none;
 }
 
 .chips i{
-    color: #9fd3e6;
+    color: var(--texto-suave);
     margin-right: 4px;
 }
 
@@ -250,7 +347,7 @@ background:none;
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background-color: #6aa4f7;
+    background-color: var(--celeste);
     border: 2px solid #fff;
 }
 
@@ -260,7 +357,7 @@ background:none;
 
 .timeline small{
     font-style: italic;
-    color: #9fd3e6;
+    color: var(--texto-suave);
 }
 
 /* Experiencia */
@@ -285,7 +382,7 @@ background:none;
 }
 
 .experiencia h4 i{
-    color: #6aa4f7;
+    color: var(--celeste);
     margin-right: 6px;
 }
 
@@ -301,7 +398,7 @@ background:none;
 .exp-lugar{
     font-style: italic;
     font-size: 14px;
-    color: #9fd3e6;
+    color: var(--texto-suave);
     margin: 6px 0 12px;
 }
 
@@ -342,7 +439,7 @@ background:none;
     width: 54px;
     height: 54px;
     margin: 0 auto 8px;
-    border: 2px solid #6aa4f7;
+    border: 2px solid var(--celeste);
     border-radius: 50%;
     font-size: 24px;
 }
@@ -353,14 +450,14 @@ background:none;
     top: 27px;
     left: calc(-50% + 27px);
     width: calc(100% - 54px);
-    border-top: 2px dashed #9fd3e6;
+    border-top: 2px dashed var(--texto-suave);
 }
 
 .diagrama figcaption{
     text-align: center;
     font-size: 13px;
     font-style: italic;
-    color: #9fd3e6;
+    color: var(--texto-suave);
 }
 
 /* En celular el diagrama va en vertical */
@@ -375,7 +472,7 @@ background:none;
         width: 0;
         height: 18px;
         border-top: 0;
-        border-left: 2px dashed #9fd3e6;
+        border-left: 2px dashed var(--texto-suave);
     }
 }
 
@@ -388,163 +485,282 @@ background:none;
 }
 
 .grupo > h3{
-    color: #fff;
-    font-size: 26px;
+    font-size: 24px;
 }
 
 .grupo > h3 i{
-    color: #6aa4f7;
+    color: var(--verde);
     margin-right: 6px;
 }
 
 .grupo-intro{
-    color: #fff;
+    color: var(--texto-suave);
     font-size: 16px;
 }
 
 .proyectos h2{
     padding-top: 20px;
-    font-size: 50px;
-    color: #FFFFFF;
-    text-decoration: underline;
+    font-size: clamp(2rem, 5vw, 2.8rem);
 }
 
 /* Grilla: la tarjeta abierta ocupa la fila entera */
-.containercard {
+.containercard{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-flow: dense; /* las demás tarjetas rellenan los huecos */
     gap: 1.25rem;
     margin-top: 20px;
 }
 
-@media(min-width:992px){
-    #proyectos-propios .containercard{
-        grid-template-columns: repeat(2, 1fr);
+@media(max-width:767px){
+    .containercard{
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
-.content {
-    padding: 1.5rem;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.card {
+.card{
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: 0.25rem;
-    border: 2px solid #000;
-    border-radius: 0.5rem;
-    background-color: #6aa4f7;
-    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+    color: var(--texto);
+    /* --x y --y son la posición del mouse: las actualiza script.js */
+    background:
+        radial-gradient(22rem circle at var(--x, 50%) var(--y, -40%), rgba(110, 198, 255, 0.2), transparent 70%),
+        var(--vidrio);
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.card:not(.abierta){
     cursor: pointer;
-    transition: transform 0.25s, box-shadow 0.25s;
 }
 
 .card:not(.abierta):hover{
     transform: translateY(-6px);
-    box-shadow: 0 22px 34px -14px rgba(0, 0, 0, 0.75);
+    border-color: var(--celeste);
 }
 
-.card:not(.abierta):hover .card-background > img{
-    transform: scale(1.05);
-}
-
-.card-tec{
+.content{
+    flex: 1;
     display: flex;
-    gap: 4px;
-    background-color: rgba(255, 255, 255, 0.85);
-    z-index: 1;
-    position: absolute;
-    bottom: 1.25rem;
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.5rem;
-    right: 0rem;
-    font-weight: bold;
-    bottom:0px;
-}
-.card-tec img{
-    width: 30px;
-    height: 30px;
+    flex-direction: column;
+    min-width: 0;
+    padding: 1.4rem;
 }
 
-.content > h4 {
-    font-size: 21px;
-    margin-bottom: 1rem;
+.content > h4{
+    margin-bottom: 0.6rem;
 }
 
 /* El título es un botón: así la tarjeta también se abre con el teclado */
 .card-toggle{
-    width: 100%;
-    padding: 6px 10px;
-    border: groove black 2px;
-    background-color: #e2e2e2;
-    color: #0a2540;
-    line-height: 1.4;
-}
-
-.card-toggle:focus-visible{
-    outline: 3px solid #fff;
-    outline-offset: 3px;
+    border: 0;
+    background: none;
+    color: var(--texto);
+    font-size: 20px;
+    font-weight: 700;
+    text-align: left;
 }
 
 .content p,
-.detalle li {
+.detalle li{
     font-size: 15px;
-    line-height: 1.55;
-    font-weight: 500;
+    line-height: 1.6;
+    color: var(--texto-suave);
+}
+
+.card-tec{
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1rem;
+}
+
+.card-tec img{
+    width: 28px;
+    height: 28px;
 }
 
 .card-mas{
+    align-self: flex-start;
     margin-top: auto;
+    padding: 6px 14px;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    color: var(--celeste);
     font-size: 14px;
-    font-weight: 700;
-    color: #0a2540;
+    cursor: pointer;
 }
 
-/* Detalle: cerrado solo si hay JavaScript para abrirlo */
-.js .card:not(.abierta) .detalle{
+.card-mas i{
+    display: inline-block;
+    transition: rotate 0.3s;
+}
+
+.abierta .card-mas i{
+    rotate: 45deg; /* el "+" se vuelve una "x" */
+}
+
+/* Galería: una fila que se desliza de a una captura (scroll-snap) */
+.galeria{
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.galeria li{
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+.galeria img{
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+}
+
+.galeria p{
+    margin: 0;
+    padding: 10px 4px 0;
+    font-size: 14px;
+    color: var(--texto-suave);
+}
+
+.visor{
+    min-width: 0;
+}
+
+.miniaturas{
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.miniaturas button{
+    flex: 1;
+    max-width: 110px;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: none;
+    opacity: 0.55;
+    transition: opacity 0.2s, border-color 0.2s;
+}
+
+.miniaturas button:hover{
+    opacity: 1;
+}
+
+.miniaturas [aria-current="true"]{
+    opacity: 1;
+    border-color: var(--celeste);
+}
+
+.miniaturas img{
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+}
+
+/* Tarjeta cerrada (solo si hay JavaScript para abrirla): una captura y el resumen */
+.js .card:not(.abierta) :is(.detalle, .miniaturas, .galeria p, .galeria li + li){
     display: none;
-}
-
-.detalle{
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 2px solid rgba(0, 0, 0, 0.35);
-    cursor: auto;
-}
-
-.detalle h5{
-    font-size: 16px;
-    font-weight: 700;
-}
-
-.detalle ul{
-    padding-left: 1.2rem;
 }
 
 .card.abierta{
     grid-column: 1 / -1;
+    border-color: var(--celeste);
+}
+
+.abierta .visor{
+    padding: 1.4rem;
+}
+
+.abierta .galeria{
+    border-radius: 10px;
+}
+
+.abierta .galeria img{
+    border-radius: 10px;
 }
 
 @media(min-width:992px){
     .card.abierta{
         flex-direction: row;
     }
-    .card.abierta .card-background{
-        flex: 0 0 52%;
-        height: auto;
-        aspect-ratio: 16 / 10;
-        align-self: flex-start;
+    .card.abierta .visor{
+        flex: 0 0 56%;
     }
+    .card.abierta .content{
+        padding-left: 0.4rem;
+    }
+}
+
+.detalle{
+    margin-top: 1.2rem;
+}
+
+.detalle h5{
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--verde);
+}
+
+.detalle ul{
+    padding-left: 1.2rem;
+}
+
+.card-links{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 1.25rem;
+}
+
+.card-links a{
+    padding: 9px 14px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background-color: var(--vidrio);
+    color: var(--texto);
+    font-size: 14px;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.card-links a:hover{
+    background-color: var(--celeste);
+    color: var(--fondo);
+}
+
+:is(a, button):focus-visible{
+    outline: 3px solid var(--verde);
+    outline-offset: 3px;
 }
 
 /* Duración de la animación al abrir y cerrar */
 ::view-transition-group(*){
-    animation-duration: 0.4s;
+    animation-duration: 0.45s;
+}
+
+/* La barra tiene su propia capa: si no, las tarjetas pasan por encima al animarse */
+.barra{
+    view-transition-name: barra;
+}
+
+::view-transition-group(barra){
+    z-index: 5;
 }
 
 /* Aparecer al bajar: script.js agrega ".aparece" y después ".visible" */
@@ -559,53 +775,11 @@ background:none;
     translate: none;
 }
 
-.card-background {
-    height: 12rem;
-    position: relative;
-    overflow: hidden;
-    border-radius: 0.25rem;
-    border: groove black 2px;
-}
-
-/* ">" = solo la imagen hija directa (la captura), no los íconos de .card-tec */
-.card-background > img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top; /* al recortar, que se vea la parte de arriba de la captura */
-    transition: transform 0.4s;
-}
-
-.card-links{
-    display: flex;
-    justify-content: center;
-    gap: 0.75rem;
-    margin-top: 1.25rem;
-}
-
-.card-links a{
-    flex: 1;
-    text-align: center;
-    padding: 8px 12px;
-    border: 2px solid black;
-    border-radius: 8px;
-    background-color: #e2e2e2;
-    color: #0a2540;
-    font-weight: 700;
-    text-decoration: none;
-    transition: background-color 0.2s, color 0.2s;
-}
-
-.card-links a:hover{
-    background-color: #0a2540;
-    color: #fff;
-}
-
 @media(max-width:991px){
-   .proyectos,
-   .grupo > h3,
-   .grupo-intro{
-    text-align: center;
+    .proyectos,
+    .grupo > h3,
+    .grupo-intro{
+        text-align: center;
     }
 }
 
@@ -613,8 +787,7 @@ background:none;
 
 .contacto h2{
     color: #fff;
-    font-size: 50px;
-    text-decoration: underline;
+    font-size: clamp(2rem, 5vw, 2.8rem);
     margin-bottom: 10px;
 }
 
@@ -690,9 +863,9 @@ background:none;
     margin-bottom: 20px;
     width: 100%;
     border-radius: 20px !important;
-    border: 2px solid #f0faf1;
+    border: 1px solid var(--borde);
     color: #fff;
-    background-color: transparent;
+    background-color: var(--vidrio);
     outline: none;
 }
 
@@ -721,10 +894,10 @@ width: 100%;
 .btn-enviar{
     width: 100%;
     padding: 15px;
-    border: 2px solid #f0faf1;
+    border: 0;
     border-radius: 20px;
-    background-image: linear-gradient(150deg, rgb(0, 102, 255), #1721b8, rgb(0, 102, 255));
-    color: white;
+    background-color: var(--celeste);
+    color: var(--fondo);
     font-weight: 700;
     cursor: pointer;
     transition: filter .3s, transform .1s;
@@ -766,12 +939,9 @@ width: 100%;
     html{
         scroll-behavior: auto;
     }
-    .card,
-    .card-background > img{
-        transition: none;
-    }
-    .card:not(.abierta):hover,
-    .card:not(.abierta):hover .card-background > img{
-        transform: none;
+    *,
+    *::before{
+        animation: none !important;
+        transition: none !important;
     }
 }
