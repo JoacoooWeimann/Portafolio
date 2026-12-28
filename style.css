@@ -38,12 +38,6 @@ body{
 color: black;
 background-color: #fff;
 }
-@media screen and (max-width:990px){
-
-    .card {
-    width: 350px;
-     }
-}
 .navbar-nav .nav-link {
     text-align: right;
     padding: 0.5rem 1rem;
@@ -178,7 +172,8 @@ background:none;
     color: #fff;
 }
 
-.about h2{
+.about h2,
+.experiencia h2{
     text-decoration: underline;
     color: #fff;
     font-size: 50px;
@@ -280,9 +275,18 @@ background:none;
     flex-wrap: wrap;
 }
 
-.exp-head h4{
-    font-size: 18px;
+.exp-head h3{
     margin: 0;
+}
+
+.experiencia h4{
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.experiencia h4 i{
+    color: #6aa4f7;
+    margin-right: 6px;
 }
 
 .badge-actual{
@@ -311,24 +315,91 @@ background:none;
     margin-bottom: 6px;
 }
 
-/* //////////////////////Proyectos////////////////////// */
-
-/* Tarjeta "próximamente": misma forma que las demás, pero con borde punteado */
-/* ".card.card-proximo" (dos clases) gana sobre ".card", que está más abajo en el archivo */
-.card.card-proximo{
-    border-style: dashed;
-    background-color: rgba(106, 164, 247, 0.55);
+/* Diagrama de ejemplo: cada equipo es un <li> y la línea que los une es el ::before */
+.diagrama{
+    margin: 24px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
 }
 
-.proximo-bg{
+.diagrama ol{
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 14px;
+}
+
+.diagrama li{
+    position: relative;
+    flex: 1;
+    text-align: center;
+    font-size: 13px;
+}
+
+.diagrama li i{
     display: grid;
     place-items: center;
-    background: linear-gradient(135deg, #0f5e76, #122032);
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 8px;
+    border: 2px solid #6aa4f7;
+    border-radius: 50%;
+    font-size: 24px;
 }
 
-.proximo-bg > i{
-    font-size: 3.5rem;
+.diagrama li + li::before{
+    content: "";
+    position: absolute;
+    top: 27px;
+    left: calc(-50% + 27px);
+    width: calc(100% - 54px);
+    border-top: 2px dashed #9fd3e6;
+}
+
+.diagrama figcaption{
+    text-align: center;
+    font-size: 13px;
+    font-style: italic;
+    color: #9fd3e6;
+}
+
+/* En celular el diagrama va en vertical */
+@media(max-width:767px){
+    .diagrama ol{
+        flex-direction: column;
+        gap: 26px;
+    }
+    .diagrama li + li::before{
+        top: -22px;
+        left: 50%;
+        width: 0;
+        height: 18px;
+        border-top: 0;
+        border-left: 2px dashed #9fd3e6;
+    }
+}
+
+/* //////////////////////Proyectos////////////////////// */
+
+/* Grupos: "Proyectos propios" y "Proyectos desarrollados con IA" */
+.grupo{
+    margin-top: 30px;
+    margin-bottom: 50px;
+}
+
+.grupo > h3{
     color: #fff;
+    font-size: 26px;
+}
+
+.grupo > h3 i{
+    color: #6aa4f7;
+    margin-right: 6px;
+}
+
+.grupo-intro{
+    color: #fff;
+    font-size: 16px;
 }
 
 .proyectos h2{
@@ -338,39 +409,48 @@ background:none;
     text-decoration: underline;
 }
 
+/* Grilla: la tarjeta abierta ocupa la fila entera */
 .containercard {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    grid-auto-flow: dense; /* las demás tarjetas rellenan los huecos */
+    gap: 1.25rem;
+    margin-top: 20px;
+}
 
-    max-width: 100%;
-    gap: 1rem;
-margin-top: 20px;
+@media(min-width:992px){
+    #proyectos-propios .containercard{
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 .content {
     padding: 1.5rem;
-    flex-grow: 1;
-
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 .card {
+    position: relative;
     display: flex;
-    border: solid 2px;
     flex-direction: column;
-    border-bottom-left-radius: 0.25rem;
-    border-bottom-right-radius: 0.25rem;
-    box-shadow: 0px 18px 36px -18px
-    rgba(0,0,0,0.1),
-    0px 30px 45px -30px rgba(50,50,93,0.25);
-    background-color:#6aa4f7;
-    cursor: pointer;
-    width: 100%;
-    flex-basis: 20rem;
     padding: 0.25rem;
-    min-height: 30rem;
-    transition: all 0.2s ease-in-out;
+    border: 2px solid #000;
+    border-radius: 0.5rem;
+    background-color: #6aa4f7;
+    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
 
+.card:not(.abierta):hover{
+    transform: translateY(-6px);
+    box-shadow: 0 22px 34px -14px rgba(0, 0, 0, 0.75);
+}
+
+.card:not(.abierta):hover .card-background > img{
+    transform: scale(1.05);
 }
 
 .card-tec{
@@ -391,33 +471,100 @@ margin-top: 20px;
     height: 30px;
 }
 
-.content > h3 {
-    font-size: 23px;
+.content > h4 {
+    font-size: 21px;
     margin-bottom: 1rem;
-    border: groove black 2px;
-    background-color:#e2e2e2;
-    line-height: 1.4;
-    text-align: center;
 }
 
-.content > p {
+/* El título es un botón: así la tarjeta también se abre con el teclado */
+.card-toggle{
+    width: 100%;
+    padding: 6px 10px;
+    border: groove black 2px;
+    background-color: #e2e2e2;
+    color: #0a2540;
+    line-height: 1.4;
+}
+
+.card-toggle:focus-visible{
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+.content p,
+.detalle li {
     font-size: 15px;
     line-height: 1.55;
     font-weight: 500;
 }
 
-.card-background {
-    height: 9rem;
-    transition: all 0.2s ease-in-out;
-    position: relative;
-    overflow: hidden;
-
-    border-radius: 0.25rem;
-    border: groove black 2px;
+.card-mas{
+    margin-top: auto;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0a2540;
 }
 
-.card:hover .card-background {
+/* Detalle: cerrado solo si hay JavaScript para abrirlo */
+.js .card:not(.abierta) .detalle{
+    display: none;
+}
+
+.detalle{
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px solid rgba(0, 0, 0, 0.35);
+    cursor: auto;
+}
+
+.detalle h5{
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.detalle ul{
+    padding-left: 1.2rem;
+}
+
+.card.abierta{
+    grid-column: 1 / -1;
+}
+
+@media(min-width:992px){
+    .card.abierta{
+        flex-direction: row;
+    }
+    .card.abierta .card-background{
+        flex: 0 0 52%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        align-self: flex-start;
+    }
+}
+
+/* Duración de la animación al abrir y cerrar */
+::view-transition-group(*){
+    animation-duration: 0.4s;
+}
+
+/* Aparecer al bajar: script.js agrega ".aparece" y después ".visible" */
+.aparece{
+    opacity: 0;
+    translate: 0 28px;
+    transition: opacity 0.6s, translate 0.6s;
+}
+
+.aparece.visible{
+    opacity: 1;
+    translate: none;
+}
+
+.card-background {
     height: 12rem;
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.25rem;
+    border: groove black 2px;
 }
 
 /* ">" = solo la imagen hija directa (la captura), no los íconos de .card-tec */
@@ -425,13 +572,15 @@ margin-top: 20px;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: top; /* al recortar, que se vea la parte de arriba de la captura */
+    transition: transform 0.4s;
 }
 
 .card-links{
     display: flex;
     justify-content: center;
     gap: 0.75rem;
-    padding: 0 1.5rem 1.5rem;
+    margin-top: 1.25rem;
 }
 
 .card-links a{
@@ -453,7 +602,9 @@ margin-top: 20px;
 }
 
 @media(max-width:991px){
-   .proyectos{
+   .proyectos,
+   .grupo > h3,
+   .grupo-intro{
     text-align: center;
     }
 }
@@ -608,4 +759,19 @@ width: 100%;
     font-size: 14px;
     padding: 20px;
     border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Quien pide menos movimiento en su sistema no ve animaciones */
+@media(prefers-reduced-motion: reduce){
+    html{
+        scroll-behavior: auto;
+    }
+    .card,
+    .card-background > img{
+        transition: none;
+    }
+    .card:not(.abierta):hover,
+    .card:not(.abierta):hover .card-background > img{
+        transform: none;
+    }
 }

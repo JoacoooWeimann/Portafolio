@@ -14,6 +14,7 @@ Mi portafolio personal como desarrollador web Jr.
 Portafolio/
 ├── index.html   ← Todo el contenido (una sola página con secciones)
 ├── style.css    ← Estilos propios, ordenados por sección (NAV, MAIN, conocimientos, proyectos, contacto)
+├── script.js   ← Tarjetas que se expanden y animaciones al bajar
 └── imgs/        ← Logos de tecnologías, foto, capturas de proyectos y el CV en PDF
 ```
 
@@ -24,7 +25,8 @@ Secciones de `index.html` (cada una tiene un `id` para que el menú pueda saltar
 | Header | `inicio` | Navbar de Bootstrap que se colapsa en un botón en celular |
 | Presentación | — | Nombre, título, frase y botón para descargar el CV |
 | Sobre mí | `conocimientos` | Texto, educación y tecnologías (actuales, aprendiendo y de la escuela) |
-| Proyectos | `proyectos` | Tarjetas con captura, tecnologías, descripción y links |
+| Mi trabajo actual | `experiencia` | Tareas del trabajo actual, por áreas |
+| Proyectos | `proyectos` | Dos grupos de tarjetas: `proyectos-propios` y `proyectos-ia` |
 | Contacto | `contacto` | Redes y formulario que llega por email |
 
 ---
@@ -32,10 +34,10 @@ Secciones de `index.html` (cada una tiene un `id` para que el menú pueda saltar
 ## Cómo agregar un proyecto nuevo
 
 1. Sacar una captura del proyecto y guardarla en `imgs/` (mejor en `.jpg` o `.webp`, que pesan menos que `.png`).
-2. En `index.html`, copiar el `<article class="card">` completo (hay un comentario arriba que lo marca) y pegarlo debajo.
+2. En `index.html`, copiar el `<article class="card">` completo y pegarlo en el grupo que corresponda: **Proyectos propios** o **Proyectos desarrollados con IA**. En los de IA, explicar bien la parte técnica en "Cómo funciona". Cambiar además el `id` de la tarjeta y su `aria-controls`.
 3. Cambiar: la imagen, los íconos de tecnologías, el título, la descripción y los links de **Código** y **Demo**.
 
-No hay que tocar el CSS: `.containercard` es un contenedor flex con `flex-wrap`, así que las tarjetas se acomodan solas en filas.
+No hay que tocar el CSS ni el JavaScript: `.containercard` es una grilla que acomoda las tarjetas sola, y `script.js` toma todas las que haya.
 
 ---
 
@@ -60,8 +62,8 @@ GitHub Pages solo sirve archivos estáticos: no puede procesar un formulario. Po
 - CV actualizado y link de LinkedIn corregido.
 - **Stack** (HTML, CSS, JavaScript, Bootstrap, PHP, MySQL, Git) y **Aprendiendo** (Node.js).
 - "Sobre mí", Educación, Stack y Experiencia pasaron de texto plano a **paneles** (`.panel`) con íconos de Bootstrap Icons. Los datos clave están en "chips" y la educación en una línea de tiempo hecha con `border-left` + `::before`.
-- Proyectos: se sumó una tarjeta "Próximo proyecto" con borde punteado (`.card-proximo`). Cuando esté listo el siguiente proyecto, se reemplaza por su tarjeta.
-- Proyectos: se reemplazaron los proyectos escolares por las [Landing Pages para comercios](https://github.com/JoacoooWeimann/landing-pages), con link al código.
+- Proyectos: divididos en **Proyectos propios** (las [landing pages para comercios](https://github.com/JoacoooWeimann/landing-pages)) y **Proyectos desarrollados con IA** (Wagenda, y el bot y la web de BROSSS).
+- Cada proyecto se expande al presionarlo. La animación usa **View Transitions**; si el navegador no la soporta, abre sin animar.
 - Etiquetas `og:` para que el link se vea con título e imagen al compartirlo en WhatsApp o LinkedIn.
 
 **Correcciones**

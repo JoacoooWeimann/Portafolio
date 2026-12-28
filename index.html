@@ -37,6 +37,7 @@
             <div class="navbar-nav text-end">
               <a class="nav-link d-inline-block px-lg-4 rounded" href="#inicio">Inicio</a>
               <a class="nav-link d-inline-block px-lg-4 rounded" href="#conocimientos">Conocimientos</a>
+              <a class="nav-link d-inline-block px-lg-4 rounded" href="#experiencia">Experiencia</a>
               <a class="nav-link d-inline-block px-lg-4 rounded" href="#proyectos">Proyectos</a>
               <a class="nav-link d-inline-block px-lg-4 rounded" href="#contacto">Contacto</a>
             </div>
@@ -130,22 +131,51 @@
           </div>
         </div>
 
-        <!-- Experiencia -->
-        <div class="experiencia">
+        <!-- Experiencia: trabajo actual, por áreas -->
+        <div class="experiencia" id="experiencia">
+          <h2>Mi trabajo actual</h2>
           <div class="panel">
-            <h3><i class="bi bi-briefcase"></i> Experiencia</h3>
-            <div class="exp-item">
-              <div class="exp-head">
-                <h4>Soporte Técnico Informático</h4>
-                <span class="badge-actual">Actual</span>
-              </div>
-              <p class="exp-lugar">Centro de Operaciones Municipal · Abril 2025 - Actualidad</p>
-              <ul>
-                <li>Soporte presencial y remoto a usuarios, con seguimiento de incidencias por ticketera.</li>
-                <li>Diagnóstico, mantenimiento y actualización de computadoras en entornos Windows.</li>
-                <li>Armado y mantenimiento de infraestructura de red, cámaras de seguridad y radioenlaces.</li>
-              </ul>
+            <div class="exp-head">
+              <h3>Soporte Técnico Informático</h3>
+              <span class="badge-actual">Actual</span>
             </div>
+            <p class="exp-lugar">Centro de Operaciones Municipal · Abril 2025 - Actualidad</p>
+            <div class="row g-4">
+              <div class="col-lg-4">
+                <h4><i class="bi bi-headset"></i> Soporte a usuarios</h4>
+                <ul>
+                  <li>Asistencia presencial y remota al personal.</li>
+                  <li>Seguimiento de incidencias con sistema de tickets.</li>
+                  <li>Diagnóstico, mantenimiento y actualización de computadoras con Windows.</li>
+                </ul>
+              </div>
+              <div class="col-lg-4">
+                <h4><i class="bi bi-diagram-3"></i> Redes</h4>
+                <ul>
+                  <li>Planificación, armado y mantenimiento de infraestructura de red.</li>
+                  <li>Configuración de radios y enlaces de comunicación.</li>
+                </ul>
+              </div>
+              <div class="col-lg-4">
+                <h4><i class="bi bi-camera-video"></i> Videovigilancia y campo</h4>
+                <ul>
+                  <li>Instalación y mantenimiento de cámaras de seguridad.</li>
+                  <li>Resolución de fallas en campo, con trabajo en altura.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Diagrama de ejemplo: genérico, no representa la red real del trabajo -->
+            <figure class="diagrama">
+              <ol>
+                <li><i class="bi bi-camera-video"></i> Cámara</li>
+                <li><i class="bi bi-broadcast-pin"></i> Radioenlace</li>
+                <li><i class="bi bi-hdd-network"></i> Switch</li>
+                <li><i class="bi bi-server"></i> Servidor</li>
+                <li><i class="bi bi-display"></i> Puesto de trabajo</li>
+              </ol>
+              <figcaption>Ejemplo ilustrativo de una red con cámaras. No representa la red real de mi trabajo.</figcaption>
+            </figure>
           </div>
         </div>
 
@@ -157,13 +187,17 @@
         <h2 class="container">Proyectos</h2>
       </div>
 
-      <div class="container">
+      <!-- Para agregar un proyecto nuevo: copiar un <article> completo dentro del grupo que corresponda y cambiar sus datos, su id y el aria-controls -->
+
+      <!-- Grupo 1: proyectos propios -->
+      <div class="container grupo" id="proyectos-propios">
+        <h3><i class="bi bi-code-slash"></i> Proyectos propios</h3>
+        <p class="grupo-intro">Cuatro sitios de muestra para comercios. Tocá uno para ver cómo está hecho.</p>
         <div class="containercard">
 
-          <!-- Para agregar un proyecto nuevo: copiar este <article> completo y cambiar sus datos -->
-          <article class="card">
+          <article class="card" id="barberia">
             <div class="card-background">
-              <img src="imgs/landing-pages.jpg" alt="Captura de las landing pages para comercios">
+              <img src="imgs/barberia.jpg" alt="Portada de la landing La Tribu, barbería" loading="lazy">
               <div class="card-tec">
                 <img src="imgs/HTML.svg" alt="HTML" title="HTML">
                 <img src="imgs/CSS.svg" alt="CSS" title="CSS">
@@ -172,48 +206,238 @@
               </div>
             </div>
             <div class="content">
-              <h3>Landing Pages <br>para comercios</h3>
-              <p>
-                Cuatro sitios para distintos rubros (barbería, tienda de ropa, cafetería y gimnasio)
-                con reservas y pedidos por WhatsApp, carrito de compras con localStorage,
-                formularios, mapas y JavaScript organizado en módulos.
-              </p>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/JoacoooWeimann/landing-pages" target="_blank" rel="noopener">
-                <i class="bi bi-github"></i> Código
-              </a>
-              <a href="https://weimann-landing.netlify.app/" target="_blank" rel="noopener">
-                <i class="bi bi-box-arrow-up-right"></i> Demo
-              </a>
+              <h4><button class="card-toggle" type="button" aria-expanded="false" aria-controls="barberia-detalle">La Tribu · Barbería</button></h4>
+              <p>Landing con lista de servicios y reserva de turnos por WhatsApp.</p>
+              <span class="card-mas" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i> <span>Ver más</span></span>
+              <div class="detalle" id="barberia-detalle">
+                <h5>Qué hace</h5>
+                <ul>
+                  <li>Muestra los servicios con sus precios.</li>
+                  <li>Valida que la fecha elegida no sea un día cerrado.</li>
+                  <li>Arma el mensaje de WhatsApp con los datos del turno.</li>
+                </ul>
+                <h5>Cómo funciona</h5>
+                <p>Los servicios están en un solo array de JavaScript: de ahí salen las tarjetas y las opciones del formulario, así un precio se cambia en un único lugar.</p>
+                <div class="card-links">
+                  <a href="https://github.com/JoacoooWeimann/landing-pages/tree/main/barberia" target="_blank" rel="noopener">
+                    <i class="bi bi-github"></i> Código
+                  </a>
+                  <a href="https://weimann-landing.netlify.app/barberia/" target="_blank" rel="noopener">
+                    <i class="bi bi-box-arrow-up-right"></i> Demo
+                  </a>
+                </div>
+              </div>
             </div>
           </article>
 
-          <!-- Tarjeta "próximamente": reemplazarla por el próximo proyecto cuando esté listo -->
-          <article class="card card-proximo">
-            <div class="card-background proximo-bg">
-              <i class="bi bi-hourglass-split"></i>
+          <article class="card" id="tienda-ropa">
+            <div class="card-background">
+              <img src="imgs/tienda-ropa.jpg" alt="Portada de la landing Nómada, tienda de ropa" loading="lazy">
+              <div class="card-tec">
+                <img src="imgs/HTML.svg" alt="HTML" title="HTML">
+                <img src="imgs/CSS.svg" alt="CSS" title="CSS">
+                <img src="imgs/JavaScript.svg" alt="JavaScript" title="JavaScript">
+              </div>
+            </div>
+            <div class="content">
+              <h4><button class="card-toggle" type="button" aria-expanded="false" aria-controls="tienda-ropa-detalle">Nómada · Tienda de ropa</button></h4>
+              <p>Catálogo con carrito de compras y pedido final por WhatsApp.</p>
+              <span class="card-mas" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i> <span>Ver más</span></span>
+              <div class="detalle" id="tienda-ropa-detalle">
+                <h5>Qué hace</h5>
+                <ul>
+                  <li>Filtra los productos por categoría.</li>
+                  <li>Guarda el carrito aunque se cierre la página.</li>
+                  <li>Envía el pedido completo por WhatsApp.</li>
+                </ul>
+                <h5>Cómo funciona</h5>
+                <p>CSS puro, sin frameworks. El JavaScript está dividido en módulos: datos, estado del carrito, presentación y eventos. El carrito se guarda en localStorage.</p>
+                <div class="card-links">
+                  <a href="https://github.com/JoacoooWeimann/landing-pages/tree/main/tienda-ropa" target="_blank" rel="noopener">
+                    <i class="bi bi-github"></i> Código
+                  </a>
+                  <a href="https://weimann-landing.netlify.app/tienda-ropa/" target="_blank" rel="noopener">
+                    <i class="bi bi-box-arrow-up-right"></i> Demo
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" id="cafeteria">
+            <div class="card-background">
+              <img src="imgs/cafeteria.jpg" alt="Portada de la landing Café Aroma, cafetería" loading="lazy">
+              <div class="card-tec">
+                <img src="imgs/HTML.svg" alt="HTML" title="HTML">
+                <img src="imgs/CSS.svg" alt="CSS" title="CSS">
+                <img src="imgs/JavaScript.svg" alt="JavaScript" title="JavaScript">
+              </div>
+            </div>
+            <div class="content">
+              <h4><button class="card-toggle" type="button" aria-expanded="false" aria-controls="cafeteria-detalle">Café Aroma · Cafetería</button></h4>
+              <p>Landing con menú por pestañas, reservas y cartel de abierto o cerrado.</p>
+              <span class="card-mas" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i> <span>Ver más</span></span>
+              <div class="detalle" id="cafeteria-detalle">
+                <h5>Qué hace</h5>
+                <ul>
+                  <li>Indica si el local está abierto en este momento.</li>
+                  <li>Organiza el menú en pestañas.</li>
+                  <li>Recibe reservas de mesa por formulario.</li>
+                </ul>
+                <h5>Cómo funciona</h5>
+                <p>El cartel compara la hora actual con los horarios del local y se actualiza cada minuto. Las reservas usan Netlify Forms, sin backend propio.</p>
+                <div class="card-links">
+                  <a href="https://github.com/JoacoooWeimann/landing-pages/tree/main/cafeteria" target="_blank" rel="noopener">
+                    <i class="bi bi-github"></i> Código
+                  </a>
+                  <a href="https://weimann-landing.netlify.app/cafeteria/" target="_blank" rel="noopener">
+                    <i class="bi bi-box-arrow-up-right"></i> Demo
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" id="gimnasio">
+            <div class="card-background">
+              <img src="imgs/gimnasio.jpg" alt="Portada de la landing Forja, gimnasio" loading="lazy">
+              <div class="card-tec">
+                <img src="imgs/HTML.svg" alt="HTML" title="HTML">
+                <img src="imgs/CSS.svg" alt="CSS" title="CSS">
+                <img src="imgs/JavaScript.svg" alt="JavaScript" title="JavaScript">
+              </div>
+            </div>
+            <div class="content">
+              <h4><button class="card-toggle" type="button" aria-expanded="false" aria-controls="gimnasio-detalle">Forja · Gimnasio</button></h4>
+              <p>Landing con planes, calculadora de IMC y clase de prueba.</p>
+              <span class="card-mas" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i> <span>Ver más</span></span>
+              <div class="detalle" id="gimnasio-detalle">
+                <h5>Qué hace</h5>
+                <ul>
+                  <li>Alterna los planes entre precio mensual y anual.</li>
+                  <li>Calcula el índice de masa corporal.</li>
+                  <li>Reserva la clase de prueba por WhatsApp.</li>
+                </ul>
+                <h5>Cómo funciona</h5>
+                <p>Hecha con Tailwind CSS. Los planes salen de un archivo de configuración, y el precio anual se calcula aplicando el descuento.</p>
+                <div class="card-links">
+                  <a href="https://github.com/JoacoooWeimann/landing-pages/tree/main/gimnasio" target="_blank" rel="noopener">
+                    <i class="bi bi-github"></i> Código
+                  </a>
+                  <a href="https://weimann-landing.netlify.app/gimnasio/" target="_blank" rel="noopener">
+                    <i class="bi bi-box-arrow-up-right"></i> Demo
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Grupo 2: hechos con asistentes de IA. "Cómo funciona" explica la parte técnica -->
+      <div class="container grupo" id="proyectos-ia">
+        <h3><i class="bi bi-stars"></i> Proyectos desarrollados con IA</h3>
+        <p class="grupo-intro">Hechos con asistentes de IA como herramienta de desarrollo. Tocá uno para ver cómo funciona por dentro.</p>
+        <div class="containercard">
+
+          <article class="card" id="wagenda">
+            <div class="card-background">
+              <img src="imgs/wagenda.jpg" alt="Calendario mensual de Wagenda con tareas" loading="lazy">
+              <div class="card-tec">
+                <img src="imgs/NodeJS.svg" alt="Node.js" title="Node.js">
+                <img src="imgs/HTML.svg" alt="HTML" title="HTML">
+                <img src="imgs/CSS.svg" alt="CSS" title="CSS">
+                <img src="imgs/JavaScript.svg" alt="JavaScript" title="JavaScript">
+              </div>
+            </div>
+            <div class="content">
+              <h4><button class="card-toggle" type="button" aria-expanded="false" aria-controls="wagenda-detalle">Wagenda</button></h4>
+              <p>Agenda personal con calendario, objetivos, seguimientos y grupos.</p>
+              <span class="card-mas" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i> <span>Ver más</span></span>
+              <div class="detalle" id="wagenda-detalle">
+                <h5>Qué hace</h5>
+                <ul>
+                  <li>Organiza tareas por día, con prioridad y categoría.</li>
+                  <li>Arma un plan por semanas para llegar a un objetivo con fecha límite.</li>
+                  <li>Permite compartir tableros y rankings con amigos.</li>
+                </ul>
+                <h5>Cómo funciona</h5>
+                <p>API REST con Node.js y Express, interfaz en React y base SQLite con Prisma. El login usa sesiones propias y hay 246 tests automáticos.</p>
+                <div class="card-links">
+                  <a href="https://github.com/JoacoooWeimann/Wagenda" target="_blank" rel="noopener">
+                    <i class="bi bi-github"></i> Código
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" id="brosss-bot">
+            <div class="card-background">
+              <img src="imgs/brosss-bot.jpg" alt="Ranking de CS2 que genera el bot, con datos de ejemplo" loading="lazy">
               <div class="card-tec">
                 <img src="imgs/NodeJS.svg" alt="Node.js" title="Node.js">
                 <img src="imgs/JavaScript.svg" alt="JavaScript" title="JavaScript">
               </div>
             </div>
             <div class="content">
-              <h3>Próximo proyecto <br>en desarrollo</h3>
-              <p>
-                Estoy aprendiendo Node.js para sumar backend a mis proyectos.
-                Muy pronto, nuevos trabajos en esta sección.
-              </p>
+              <h4><button class="card-toggle" type="button" aria-expanded="false" aria-controls="brosss-bot-detalle">Bot de Discord BROSSS</button></h4>
+              <p>Bot de mi comunidad: ranking de CS2, historial de partidas y avisos.</p>
+              <span class="card-mas" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i> <span>Ver más</span></span>
+              <div class="detalle" id="brosss-bot-detalle">
+                <h5>Qué hace</h5>
+                <ul>
+                  <li>Dibuja el ranking de jugadores como imagen.</li>
+                  <li>Publica las partidas y consejos semanales.</li>
+                  <li>Avisa cuando un streamer está en vivo.</li>
+                </ul>
+                <h5>Cómo funciona</h5>
+                <p>Corre con GitHub Actions, sin servidor propio. Consulta APIs externas como la de Leetify y responde los comandos con un Cloudflare Worker.</p>
+                <div class="card-links">
+                  <a href="https://github.com/JoacoooWeimann/brosss-bot" target="_blank" rel="noopener">
+                    <i class="bi bi-github"></i> Código
+                  </a>
+                </div>
+              </div>
             </div>
-            <div class="card-links">
-              <a href="https://github.com/JoacoooWeimann" target="_blank" rel="noopener">
-                <i class="bi bi-github"></i> Ver mi GitHub
-              </a>
+          </article>
+
+          <article class="card" id="brosss-web">
+            <div class="card-background">
+              <img src="imgs/brosss-web.jpg" alt="Portada de la página del servidor BROSSS" loading="lazy">
+              <div class="card-tec">
+                <img src="imgs/HTML.svg" alt="HTML" title="HTML">
+                <img src="imgs/CSS.svg" alt="CSS" title="CSS">
+                <img src="imgs/JavaScript.svg" alt="JavaScript" title="JavaScript">
+              </div>
+            </div>
+            <div class="content">
+              <h4><button class="card-toggle" type="button" aria-expanded="false" aria-controls="brosss-web-detalle">Página web BROSSS</button></h4>
+              <p>Sitio del servidor de Discord, con estadísticas en vivo.</p>
+              <span class="card-mas" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i> <span>Ver más</span></span>
+              <div class="detalle" id="brosss-web-detalle">
+                <h5>Qué hace</h5>
+                <ul>
+                  <li>Muestra miembros y conectados en tiempo real.</li>
+                  <li>Detecta quién está transmitiendo en Kick.</li>
+                  <li>Suma los clips de TikTok que encuentra el bot.</li>
+                </ul>
+                <h5>Cómo funciona</h5>
+                <p>JavaScript sin frameworks que consulta la API pública de Discord, con caché en localStorage. Los tests corren antes de cada publicación.</p>
+                <div class="card-links">
+                  <a href="https://github.com/JoacoooWeimann/brosss-discord" target="_blank" rel="noopener">
+                    <i class="bi bi-github"></i> Código
+                  </a>
+                  <a href="https://brosssdiscord.netlify.app/" target="_blank" rel="noopener">
+                    <i class="bi bi-box-arrow-up-right"></i> Demo
+                  </a>
+                </div>
+              </div>
             </div>
           </article>
 
         </div>
-
       </div>
     </section>
 
@@ -266,6 +490,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
 
