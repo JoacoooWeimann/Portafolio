@@ -14,7 +14,7 @@ Mi portafolio personal como desarrollador web Jr.
 Portafolio/
 ├── index.html   ← Todo el contenido (una sola página con secciones)
 ├── style.css    ← Estilos propios, ordenados por sección (NAV, MAIN, conocimientos, proyectos, contacto)
-├── script.js   ← Portada animada, tarjetas con galería y animaciones al bajar
+├── script.js   ← Fondo de la portada, tarjetas con galería y animaciones al bajar
 └── imgs/        ← Logos de tecnologías, foto, capturas de proyectos y el CV en PDF
 ```
 

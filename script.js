@@ -1,4 +1,4 @@
-// Portada animada, tarjetas de proyectos con galería y secciones que aparecen al bajar.
+// Fondo de la portada, tarjetas de proyectos con galería y secciones que aparecen al bajar.
 // Sin JavaScript, la página muestra todo el contenido abierto (ver ".js" en style.css).
 document.documentElement.classList.add("js");
 
@@ -99,39 +99,29 @@ tarjetas.forEach((tarjeta) => {
   });
 });
 
-/* ---------- Red de puntos de la portada ---------- */
+/* ---------- Red de puntos de la portada (quieta: se dibuja una sola vez) ---------- */
 const lienzo = document.getElementById("red");
 const pincel = lienzo.getContext("2d");
 const DISTANCIA = 140; // hasta cuántos píxeles se unen dos puntos
-let puntos = [];
-let mouse = null;
-let cuadro = null;
 
-function prepararRed() {
+function dibujarRed() {
   const { clientWidth: ancho, clientHeight: alto } = lienzo;
   const escala = Math.min(window.devicePixelRatio || 1, 2);
   lienzo.width = ancho * escala;
   lienzo.height = alto * escala;
   pincel.setTransform(escala, 0, 0, escala, 0, 0);
   const cantidad = Math.min(80, Math.round((ancho * alto) / 14000));
-  puntos = Array.from({ length: cantidad }, () => ({
+  const puntos = Array.from({ length: cantidad }, () => ({
     x: Math.random() * ancho,
     y: Math.random() * alto,
-    vx: (Math.random() - 0.5) * 0.35,
-    vy: (Math.random() - 0.5) * 0.35,
   }));
-  dibujarRed();
-}
 
-function dibujarRed() {
-  pincel.clearRect(0, 0, lienzo.clientWidth, lienzo.clientHeight);
-  const nodos = mouse ? [...puntos, mouse] : puntos;
-  nodos.forEach((a, i) => {
+  puntos.forEach((a, i) => {
     pincel.fillStyle = "rgba(75, 227, 193, 0.6)";
     pincel.beginPath();
     pincel.arc(a.x, a.y, 1.8, 0, Math.PI * 2);
     pincel.fill();
-    for (const b of nodos.slice(i + 1)) {
+    for (const b of puntos.slice(i + 1)) {
       const distancia = Math.hypot(a.x - b.x, a.y - b.y);
       if (distancia > DISTANCIA) continue;
       pincel.strokeStyle = `rgba(110, 198, 255, ${0.35 * (1 - distancia / DISTANCIA)})`; // más lejos, más tenue
@@ -143,40 +133,14 @@ function dibujarRed() {
   });
 }
 
-function moverRed() {
-  puntos.forEach((p) => {
-    p.x += p.vx;
-    p.y += p.vy;
-    if (p.x < 0 || p.x > lienzo.clientWidth) p.vx *= -1;
-    if (p.y < 0 || p.y > lienzo.clientHeight) p.vy *= -1;
-  });
-  dibujarRed();
-  cuadro = requestAnimationFrame(moverRed);
-}
-
-prepararRed();
+dibujarRed();
 let anchoAnterior = lienzo.clientWidth;
 window.addEventListener("resize", () => {
   // En celular, la barra del navegador cambia el alto al bajar: solo importa el ancho
   if (lienzo.clientWidth === anchoAnterior) return;
   anchoAnterior = lienzo.clientWidth;
-  prepararRed();
+  dibujarRed();
 });
-
-if (!sinMovimiento.matches) {
-  const portada = document.querySelector(".portada");
-  portada.addEventListener("pointermove", (evento) => {
-    const caja = lienzo.getBoundingClientRect();
-    mouse = { x: evento.clientX - caja.left, y: evento.clientY - caja.top };
-  });
-  portada.addEventListener("pointerleave", () => (mouse = null));
-
-  // Se anima solo mientras la portada está a la vista
-  new IntersectionObserver(([entrada]) => {
-    cancelAnimationFrame(cuadro);
-    if (entrada.isIntersecting) moverRed();
-  }).observe(portada);
-}
 
 /* ---------- Aparecer al bajar ---------- */
 if ("IntersectionObserver" in window && !sinMovimiento.matches) {
