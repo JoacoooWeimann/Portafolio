@@ -179,7 +179,6 @@ body::before{
     width: 100%;
     height: 100%;
     object-fit: cover;
-    scale: 1.32; /* deja afuera el aro negro que trae la foto actual */
 }
 
 @keyframes forma{
@@ -203,9 +202,15 @@ body::before{
     margin-right: 4px;
 }
 
-.e1{ top: 4%; left: -10%; }
-.e2{ top: 66%; right: -10%; animation-delay: -2s; }
-.e3{ bottom: -2%; left: -4%; animation-delay: -3.5s; }
+.e1{ top: 2%; left: -12%; }
+.e2{ top: 74%; right: -14%; animation-delay: -2s; }
+.e3{ bottom: -7%; left: -4%; animation-delay: -3.5s; }
+
+/* En celular las etiquetas van más abajo, para no tapar la cara */
+@media(max-width:575px){
+    .e2{ top: 86%; right: -10%; }
+    .e3{ bottom: -20%; }
+}
 
 @keyframes flotar{
     to{ translate: 0 -12px; }
