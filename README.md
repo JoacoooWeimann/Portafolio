@@ -86,7 +86,7 @@ GitHub Pages solo sirve archivos estáticos: no puede procesar un formulario. Po
 
 ## Pendiente
 
-- [x] CV actualizado en `imgs/WeimannJoaquin.pdf`. Para cambiarlo en el futuro, reemplazar el archivo con el mismo nombre.
+- [x] CV actualizado en `imgs/WeimannJoaquin.pdf` (español) e `imgs/WeimannJoaquin-EN.pdf` (inglés). Para cambiarlos en el futuro, reemplazar el archivo con el mismo nombre.
 
 ---
 

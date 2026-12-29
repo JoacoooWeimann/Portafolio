@@ -17,7 +17,7 @@ const INGLES = {
   "Desarrollador": "Junior",
   "Web Jr.": "Web Developer",
   "Ver proyectos": "View projects",
-  "Descargar CV": "Download CV (Spanish)",
+  "Descargar CV": "Download CV (English)",
   "Foto de Joaquín Weimann": "Photo of Joaquín Weimann",
   "Desarrollo web": "Web development",
   "Redes y soporte": "Networks & support",
@@ -182,6 +182,11 @@ function aplicarIdioma(nuevo) {
       elemento.setAttribute(atributo, traducir(guardados[atributo]));
     });
   });
+
+  // Cada idioma descarga su propio CV
+  const cv = document.querySelector("#descargar-cv");
+  cv.setAttribute("href", idioma === "en" ? "imgs/WeimannJoaquin-EN.pdf" : "imgs/WeimannJoaquin.pdf");
+  cv.setAttribute("download", idioma === "en" ? "CV-WeimannJoaquin-EN" : "CV-WeimannJoaquin");
 
   document.querySelectorAll(".card").forEach(rotularTarjeta); // de script.js
 
