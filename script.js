@@ -15,7 +15,13 @@ tarjetas.forEach((tarjeta) => {
 function marcar(tarjeta, abierta) {
   tarjeta.classList.toggle("abierta", abierta);
   tarjeta.querySelector(".card-toggle").setAttribute("aria-expanded", abierta);
-  tarjeta.querySelector(".card-mas span").textContent = abierta ? "Cerrar" : "Ver más";
+  rotularTarjeta(tarjeta);
+}
+
+// El texto del botón, en el idioma elegido ("traducir" está en idioma.js)
+function rotularTarjeta(tarjeta) {
+  const abierta = tarjeta.classList.contains("abierta");
+  tarjeta.querySelector(".card-mas span").textContent = traducir(abierta ? "Cerrar" : "Ver más");
 }
 
 // Abre o cierra una tarjeta. Solo puede haber una abierta a la vez.
@@ -66,7 +72,7 @@ tarjetas.forEach((tarjeta) => {
   capturas.forEach((captura, i) => {
     const boton = document.createElement("button");
     boton.type = "button";
-    boton.setAttribute("aria-label", `Ver captura: ${captura.querySelector("p").textContent}`);
+    boton.setAttribute("aria-label", captura.querySelector("p").textContent);
     const imagen = captura.querySelector("img").cloneNode();
     imagen.alt = "";
     boton.append(imagen);

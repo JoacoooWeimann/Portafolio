@@ -71,6 +71,33 @@ body::before{
     background-color: var(--celeste);
 }
 
+/* Botón ES/EN: siempre a la vista, también en celular */
+.botones-idioma{
+    margin-right: 12px;
+    padding: 7px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background-color: var(--vidrio);
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    transition: border-color 0.25s;
+}
+
+.botones-idioma:hover{
+    border-color: var(--celeste);
+}
+
+.botones-idioma .activo{
+    color: var(--celeste);
+    font-weight: 700;
+}
+
+@media(min-width:992px){
+    .botones-idioma{
+        margin: 0 0 0 12px;
+    }
+}
+
 /* //////////////////////Portada////////////////////// */
 .portada{
     position: relative;

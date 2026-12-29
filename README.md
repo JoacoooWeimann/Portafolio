@@ -15,6 +15,7 @@ Portafolio/
 ├── index.html   ← Todo el contenido (una sola página con secciones)
 ├── style.css    ← Estilos propios, ordenados por sección (NAV, MAIN, conocimientos, proyectos, contacto)
 ├── script.js   ← Fondo de la portada, tarjetas con galería y animaciones al bajar
+├── idioma.js   ← Botón ES/EN y la traducción al inglés de cada texto
 └── imgs/        ← Logos de tecnologías, foto, capturas de proyectos y el CV en PDF
 ```
 
@@ -37,7 +38,11 @@ Secciones de `index.html` (cada una tiene un `id` para que el menú pueda saltar
 2. En `index.html`, copiar el `<article class="card">` completo y pegarlo en el grupo que corresponda: **Proyectos propios** o **Proyectos desarrollados con IA**. En los de IA, explicar bien la parte técnica en "Cómo funciona". Cambiar además el `id` de la tarjeta y su `aria-controls`.
 3. Cambiar: la imagen, los íconos de tecnologías, el título, la descripción y los links de **Código** y **Demo**.
 
-No hay que tocar el CSS ni el JavaScript: `.containercard` es una grilla que acomoda las tarjetas sola, y `script.js` toma todas las que haya.
+4. Agregar la traducción de los textos nuevos en `idioma.js`. Lo que no esté ahí se ve en español también en la versión en inglés.
+
+Para compartir el portfolio directamente en inglés: `https://joacoooweimann.github.io/Portafolio/?lang=en`.
+
+No hay que tocar el CSS ni `script.js`: `.containercard` es una grilla que acomoda las tarjetas sola, y `script.js` toma todas las que haya.
 
 ---
 
