@@ -53,7 +53,7 @@ GitHub Pages solo sirve archivos estáticos: no puede procesar un formulario. Po
 ```html
 <form action="https://formsubmit.co/TU-EMAIL" method="POST">
   <input type="hidden" name="_subject" value="Nuevo mensaje desde el portafolio"> <!-- asunto del email -->
-  <input type="hidden" name="_next" value="https://...">   <!-- a dónde volver después de enviar -->
+  <input type="hidden" name="_next" value="https://.../?enviado=1">   <!-- a dónde volver; "enviado" muestra el aviso de gracias -->
   <input type="hidden" name="_captcha" value="false">     <!-- sin captcha intermedio -->
 ```
 

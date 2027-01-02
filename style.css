@@ -108,7 +108,7 @@ body::before{
 }
 
 /* El canvas ocupa toda la portada y se desvanece hacia abajo */
-#red{
+#lluvia{
     position: absolute;
     inset: 0;
     width: 100%;
@@ -289,9 +289,13 @@ body::before{
   margin-bottom: 30PX;
 }
 
+.red-social span{
+    width: 88px; /* que entre "JavaScript" */
+}
+
 .red-social p{
     color: #fff;
-    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
     line-height: 1.2;
     margin-top: 8px;
     white-space: nowrap; /* "VS Code" en una sola línea */
@@ -394,7 +398,7 @@ body::before{
 
 /* Experiencia */
 .experiencia{
-    margin: 24px 0 40px;
+    margin: 64px 0 40px;
 }
 
 .exp-head{
@@ -807,14 +811,6 @@ body::before{
     translate: none;
 }
 
-@media(max-width:991px){
-    .proyectos,
-    .grupo > h3,
-    .grupo-intro{
-        text-align: center;
-    }
-}
-
 /* //////////////////////Contacto////////////////////// */
 
 .contacto h2{
@@ -879,7 +875,8 @@ body::before{
    width: 80%;
  }
 
-.input-group{
+/* Clase propia: la .input-group de Bootstrap recorta las esquinas de lo que tiene adentro */
+.campos{
 
     color: #fff;
     background-color: transparent;
@@ -894,7 +891,7 @@ body::before{
     padding: 17px 25px;
     margin-bottom: 20px;
     width: 100%;
-    border-radius: 20px !important;
+    border-radius: 20px;
     border: 1px solid var(--borde);
     color: #fff;
     background-color: var(--vidrio);
@@ -920,6 +917,22 @@ width: 100%;
     .formu input{
         padding: 15px;
     }
+}
+
+/* Aviso después de enviar: lo muestra el JavaScript del final de index.html */
+.aviso-envio{
+    margin-bottom: 20px;
+    padding: 15px 25px;
+    border: 1px solid var(--verde);
+    border-radius: 20px;
+    color: var(--texto);
+    background-color: rgba(75, 227, 193, 0.12);
+    text-align: left;
+}
+
+.aviso-envio i{
+    color: var(--verde);
+    margin-right: 6px;
 }
 
 /* Antes era un <input> con clase .btn, que pisaba la clase .btn de Bootstrap */

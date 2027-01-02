@@ -51,8 +51,8 @@
     </header>
 
     <main class="portada">
-      <!-- Red de puntos de fondo: la dibuja script.js -->
-      <canvas id="red" aria-hidden="true"></canvas>
+      <!-- Lluvia de código de fondo: la dibuja script.js -->
+      <canvas id="lluvia" aria-hidden="true"></canvas>
       <div class="container">
         <div class="row align-items-center gy-5">
           <div class="col-lg-7 portada-texto">
@@ -502,7 +502,7 @@
           <div class="cont col-lg-4">
             <h2>Contacto</h2>
             <p><i class="bi bi-geo-alt-fill"></i> Buenos Aires, Argentina</p>
-            <img src="imgs/cont.png" class="img-fluid" alt="">
+            <img src="imgs/contacto.svg" class="img-fluid" alt="">
 
             <h5>Redes Sociales</h5>
             <div class="red-social">
@@ -521,13 +521,14 @@
           <div class="body-contact col-lg-8">
             <div class="formu">
               <!-- FormSubmit: servicio gratuito que reenvía el formulario por email, sin backend -->
+              <p class="aviso-envio" id="aviso-envio" role="status" hidden><i class="bi bi-check-circle"></i> ¡Gracias por tu mensaje! Te respondo pronto.</p>
               <form action="https://formsubmit.co/w3imonj@gmail.com" method="POST">
-                <div class="input-group">
+                <div class="campos">
                   <input type="text" name="name" placeholder="Nombre..." aria-label="Nombre" required>
                   <input type="email" name="email" placeholder="Email..." aria-label="Email" required>
                   <textarea name="message" placeholder="Mensaje..." aria-label="Mensaje" rows="5" required></textarea>
                   <input type="hidden" name="_subject" value="Nuevo mensaje desde el portafolio">
-                  <input type="hidden" name="_next" value="https://joacoooweimann.github.io/Portafolio/">
+                  <input type="hidden" name="_next" id="volver" value="https://joacoooweimann.github.io/Portafolio/?enviado=1">
                   <input type="hidden" name="_captcha" value="false">
                   <!-- Honeypot anti-spam: invisible para personas; si un bot lo completa, FormSubmit descarta el mensaje -->
                   <input type="text" name="_honey" class="d-none" tabindex="-1" autocomplete="off">
@@ -549,6 +550,16 @@
     <script src="idioma.js"></script>
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Al volver de enviar el formulario (?enviado=1), mostrar el aviso de gracias
+      const direccion = new URL(location.href);
+      if (direccion.searchParams.has("enviado")) {
+        const aviso = document.getElementById("aviso-envio");
+        aviso.hidden = false;
+        aviso.scrollIntoView({ block: "center" });
+        direccion.searchParams.delete("enviado"); // que no vuelva a aparecer al recargar
+        history.replaceState(null, "", direccion);
+      }
 
       // En celular, cerrar el menú al tocar un link
       document.querySelectorAll("#navbarNavAltMarkup .nav-link").forEach((link) => {

@@ -105,73 +105,71 @@ tarjetas.forEach((tarjeta) => {
   });
 });
 
-/* ---------- Red de puntos de la portada (se mueve sola, no reacciona al mouse ni al dedo) ---------- */
-const lienzo = document.getElementById("red");
+/* ---------- Lluvia de código de la portada (se mueve sola, no reacciona al mouse ni al dedo) ---------- */
+const lienzo = document.getElementById("lluvia");
 const pincel = lienzo.getContext("2d");
-const DISTANCIA = 140; // hasta cuántos píxeles se unen dos puntos
-let puntos = [];
+const SIMBOLOS = [..."<>/{}[]();=+01$#&"];
+const SEPARACION = 24; // píxeles entre una columna y otra
+const RENGLON = 18; // píxeles entre un símbolo y el de arriba
+const LARGO = 12; // símbolos por columna
+let columnas = [];
 let cuadro = null;
+let momentoAnterior = null;
 
-function prepararRed() {
+function prepararLluvia() {
   const { clientWidth: ancho, clientHeight: alto } = lienzo;
   const escala = Math.min(window.devicePixelRatio || 1, 2);
   lienzo.width = ancho * escala;
   lienzo.height = alto * escala;
   pincel.setTransform(escala, 0, 0, escala, 0, 0);
-  const cantidad = Math.min(80, Math.round((ancho * alto) / 14000));
-  puntos = Array.from({ length: cantidad }, () => ({
-    x: Math.random() * ancho,
-    y: Math.random() * alto,
-    vx: (Math.random() - 0.5) * 0.35,
-    vy: (Math.random() - 0.5) * 0.35,
+  pincel.font = "14px monospace";
+  columnas = Array.from({ length: Math.ceil(ancho / SEPARACION) }, (_, i) => ({
+    x: i * SEPARACION + 6,
+    y: Math.random() * (alto + LARGO * RENGLON),
+    velocidad: 20 + Math.random() * 35, // píxeles por segundo
+    simbolos: Array.from({ length: LARGO }, () => SIMBOLOS[Math.floor(Math.random() * SIMBOLOS.length)]),
   }));
-  dibujarRed();
+  dibujarLluvia();
 }
 
-function dibujarRed() {
+function dibujarLluvia() {
   pincel.clearRect(0, 0, lienzo.clientWidth, lienzo.clientHeight);
-  puntos.forEach((a, i) => {
-    pincel.fillStyle = "rgba(75, 227, 193, 0.6)";
-    pincel.beginPath();
-    pincel.arc(a.x, a.y, 1.8, 0, Math.PI * 2);
-    pincel.fill();
-    for (const b of puntos.slice(i + 1)) {
-      const distancia = Math.hypot(a.x - b.x, a.y - b.y);
-      if (distancia > DISTANCIA) continue;
-      pincel.strokeStyle = `rgba(110, 198, 255, ${0.35 * (1 - distancia / DISTANCIA)})`; // más lejos, más tenue
-      pincel.beginPath();
-      pincel.moveTo(a.x, a.y);
-      pincel.lineTo(b.x, b.y);
-      pincel.stroke();
-    }
+  columnas.forEach(({ x, y, simbolos }) => {
+    simbolos.forEach((simbolo, i) => {
+      // El de abajo de todo brilla; los de arriba se van apagando
+      pincel.fillStyle = i === 0 ? "rgba(75, 227, 193, 0.7)" : `rgba(110, 198, 255, ${0.35 * (1 - i / LARGO)})`;
+      pincel.fillText(simbolo, x, y - i * RENGLON);
+    });
   });
 }
 
-function moverRed() {
-  puntos.forEach((p) => {
-    p.x += p.vx;
-    p.y += p.vy;
-    if (p.x < 0 || p.x > lienzo.clientWidth) p.vx *= -1;
-    if (p.y < 0 || p.y > lienzo.clientHeight) p.vy *= -1;
+function moverLluvia(momento) {
+  // Según el tiempo que pasó, así va igual de rápido en cualquier pantalla
+  const segundos = momentoAnterior === null ? 0 : Math.min((momento - momentoAnterior) / 1000, 0.1);
+  momentoAnterior = momento;
+  columnas.forEach((columna) => {
+    columna.y += columna.velocidad * segundos;
+    if (columna.y > lienzo.clientHeight + LARGO * RENGLON) columna.y = 0; // salió entera: vuelve a empezar
   });
-  dibujarRed();
-  cuadro = requestAnimationFrame(moverRed);
+  dibujarLluvia();
+  cuadro = requestAnimationFrame(moverLluvia);
 }
 
-prepararRed();
+prepararLluvia();
 let anchoAnterior = lienzo.clientWidth;
 window.addEventListener("resize", () => {
   // En celular, la barra del navegador cambia el alto al bajar: solo importa el ancho
   if (lienzo.clientWidth === anchoAnterior) return;
   anchoAnterior = lienzo.clientWidth;
-  prepararRed();
+  prepararLluvia();
 });
 
 // Se anima solo mientras la portada está a la vista
 if (!sinMovimiento.matches) {
   new IntersectionObserver(([entrada]) => {
     cancelAnimationFrame(cuadro);
-    if (entrada.isIntersecting) moverRed();
+    momentoAnterior = null;
+    if (entrada.isIntersecting) cuadro = requestAnimationFrame(moverLluvia);
   }).observe(lienzo);
 }
 

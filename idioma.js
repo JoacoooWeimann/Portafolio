@@ -141,6 +141,7 @@ const INGLES = {
   "Mensaje...": "Message...",
   "Mensaje": "Message",
   "Enviar": "Send",
+  "¡Gracias por tu mensaje! Te respondo pronto.": "Thanks for your message! I'll get back to you soon.",
 };
 
 const ATRIBUTOS = ["alt", "aria-label", "placeholder"];
@@ -187,6 +188,12 @@ function aplicarIdioma(nuevo) {
   const cv = document.querySelector("#descargar-cv");
   cv.setAttribute("href", idioma === "en" ? "imgs/WeimannJoaquin-EN.pdf" : "imgs/WeimannJoaquin.pdf");
   cv.setAttribute("download", idioma === "en" ? "CV-WeimannJoaquin-EN" : "CV-WeimannJoaquin");
+
+  // Al enviar el formulario se vuelve a la página en el mismo idioma
+  const volver = document.querySelector("#volver");
+  const destino = new URL(volver.value);
+  destino.searchParams.set("lang", idioma);
+  volver.value = destino;
 
   document.querySelectorAll(".card").forEach(rotularTarjeta); // de script.js
 
