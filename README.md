@@ -46,16 +46,18 @@ No hay que tocar el CSS ni `script.js`: `.containercard` es una grilla que acomo
 
 ---
 
-## Formulario de contacto (FormSubmit)
+## Formulario de contacto (Web3Forms)
 
-GitHub Pages solo sirve archivos estáticos: no puede procesar un formulario. Por eso se usa [FormSubmit](https://formsubmit.co), un servicio gratuito que recibe el POST y lo reenvía por email.
+GitHub Pages solo sirve archivos estáticos: no puede procesar un formulario. Por eso se usa [Web3Forms](https://web3forms.com), un servicio gratuito que recibe el POST y lo reenvía por email.
 
 ```html
-<form action="https://formsubmit.co/TU-EMAIL" method="POST">
-  <input type="hidden" name="_subject" value="Nuevo mensaje desde el portafolio"> <!-- asunto del email -->
-  <input type="hidden" name="_next" value="https://.../?enviado=1">   <!-- a dónde volver; "enviado" muestra el aviso de gracias -->
-  <input type="hidden" name="_captcha" value="false">     <!-- sin captcha intermedio -->
+<form action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="TU-CLAVE">   <!-- se pide gratis con el email en web3forms.com; es pública -->
+  <input type="hidden" name="subject" value="Nuevo mensaje desde el portafolio"> <!-- asunto del email -->
+  <input type="hidden" name="redirect" value="https://.../?enviado=1">   <!-- a dónde volver; "enviado" muestra el aviso de gracias -->
 ```
+
+Antes se usaba FormSubmit, que dejó de funcionar a fines de diciembre de 2026.
 
 ## Cambios de la actualización 2026
 
@@ -94,5 +96,5 @@ GitHub Pages solo sirve archivos estáticos: no puede procesar un formulario. Po
 
 - **No subir datos sensibles** (DNI, dirección, fecha de nacimiento) al repo: todo lo que se sube queda en el **historial de Git**, aunque después se reemplace el archivo. Para sacarlo hay que reescribir el historial.
 - `netlify.toml` agrega cabeceras HTTP de seguridad cuando el sitio se publica en Netlify.
-- El formulario tiene un campo **honeypot** (`_honey`) oculto para frenar bots de spam.
+- El formulario tiene un campo **honeypot** (`botcheck`) oculto para frenar bots de spam.
 - Los commits usan el email privado de GitHub (`...@users.noreply.github.com`) en lugar del personal.
